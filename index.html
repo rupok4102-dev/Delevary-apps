@@ -1,12 +1,51 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" data-app="delivery">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meghna Delivery Partner App</title>
-<!-- Firebase ও প্রয়োজনীয় স্টাইলসহ সম্পূর্ণ ডেলিভারি অ্যাপ কোড -->
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b34"><title>Meghna Drug House — Delivery App</title>
+<link rel="manifest" href="manifest-delivery.webmanifest">
+<style>
+:root{--navy:#071b34;--navy2:#102b4b;--navy3:#17395f;--orange:#ff7900;--border:#294767}
+*{box-sizing:border-box}body{margin:0;padding:0 0 28px;background:var(--navy);color:#f3f7fc;font-family:system-ui,'Noto Sans Bengali',sans-serif}
+header{padding:16px;background:var(--navy2);border-bottom:1px solid var(--border)}main{max-width:900px;margin:auto;padding:16px}
+.panel,.order{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin:7px 0;color:#172033}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;background:var(--orange);color:white;cursor:pointer}.btn.green{background:#059669}.btn.red{background:#dc2626}.btn.alt{background:white;color:var(--navy)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.muted{color:#b8c8dc}.hide{display:none!important}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{background:#17395f;border:1px solid #426184;border-radius:10px;padding:12px}.metric b{display:block;font-size:1.2rem;margin-top:4px}
+.item{padding:7px 9px;background:#17395f;border-radius:8px;margin:5px 0}.status{display:inline-block;background:#334155;border-radius:6px;padding:4px 8px;font-weight:700}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.actions input{max-width:145px;margin:0}
+@media(max-width:620px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 <body>
-  <!-- বিস্তারিত কোড GitHub-এ পেস্ট করার জন্য উপরের ফাইলে দেওয়া হয়েছে -->
-</body>
-</html>
+<header><div class="row"><div><h2 style="margin:0">🚚 Meghna Drug House</h2><small class="muted">Delivery Partner App</small></div><button class="btn alt" type="button" onclick="installApp()">📲 Install App</button></div></header>
+<main>
+<section id="loginBox" class="panel"><h3>Delivery Man Login</h3><p class="muted">Admin-এর দেওয়া Firebase Authentication Email ও Password ব্যবহার করুন।</p><input id="email" type="email" autocomplete="username" placeholder="Delivery account email"><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button class="btn" type="button" onclick="login()">Login</button><p id="loginMsg"></p></section>
+<section id="appBox" class="hide">
+ <div class="panel"><div class="row"><div><b id="driverIdentity">Delivery Man</b><p class="muted" style="margin:4px 0">আপনার নামে Assign করা Order-গুলো এখানে দেখাবে।</p></div><button class="btn red" type="button" onclick="logout()">Logout</button></div>
+ <div class="summary" style="margin-top:14px"><div class="metric">Assigned Active<b id="activeCount">0</b></div><div class="metric">Delivered<b id="deliveredCount">0</b></div><div class="metric">Delivered Amount<b id="deliveredAmount">৳0</b></div><div class="metric">Cash Collected<b id="cashAmount">৳0</b></div></div>
+ </div>
+ <div class="row"><h3 style="margin:4px 0">আমার Assigned Orders</h3><button class="btn alt" type="button" onclick="refreshOrders()">Refresh</button></div>
+ <div id="orders"><div class="panel">Order লোড হচ্ছে...</div></div>
+</section>
+</main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getFirestore,doc,getDoc,collection,query,where,orderBy,onSnapshot,updateDoc,addDoc,runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,browserLocalPersistence,setPersistence} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const firebaseConfig={apiKey:"AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-naw",authDomain:"meghna-drug-house.firebaseapp.com",projectId:"meghna-drug-house",storageBucket:"meghna-drug-house.firebasestorage.app",messagingSenderId:"148434652167",appId:"1:148434652167:web:b279247c7aec5083a82ea2",measurementId:"G-YCLWYENWVY"};
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);setPersistence(auth,browserLocalPersistence).catch(()=>{});
+const $=id=>document.getElementById(id);const money=n=>'৳'+Number(n||0).toFixed(2);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let profile=null,orders=[],unsub=null,installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+window.installApp=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice.catch(()=>{});installPrompt=null}else alert('Browser menu থেকে Install app / Add to Home screen চাপুন।')};
+window.login=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){$('loginMsg').textContent='Email ও Password দিন।';return}try{await signInWithEmailAndPassword(auth,email,password);$('loginMsg').textContent=''}catch(e){$('loginMsg').textContent='Login হয়নি: '+e.message}};
+window.logout=async()=>{if(unsub){unsub();unsub=null}profile=null;orders=[];await signOut(auth)};
+window.refreshOrders=()=>{if(profile)startOrders(profile.uid)};
+onAuthStateChanged(auth,async user=>{if(unsub){unsub();unsub=null}if(!user){profile=null;$('loginBox').classList.remove('hide');$('appBox').classList.add('hide');return}try{const snap=await getDoc(doc(db,'deliveryMen',user.uid));if(!snap.exists()||snap.data().active===false){$('loginMsg').textContent='এই account-এর Delivery Access নেই। Admin-কে আপনার Firebase UID দিতে বলুন।';await signOut(auth);return}profile={uid:user.uid,...snap.data()};$('loginBox').classList.add('hide');$('appBox').classList.remove('hide');$('driverIdentity').textContent=(profile.deliveryId||profile.code||'')+' — '+(profile.name||'Delivery Man');startOrders(user.uid)}catch(e){$('loginMsg').textContent='Delivery Profile লোড হয়নি: '+e.message}});
+function startOrders(uid){if(unsub)unsub();const q=query(collection(db,'orders'),where('deliveryManId','==',uid),orderBy('createdAt','desc'));unsub=onSnapshot(q,s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>{$('orders').innerHTML='<div class="panel">Order লোড হয়নি: '+esc(e.message)+'</div>'})}
+function render(){const active=orders.filter(o=>!['Delivered','Cancelled'].includes(o.status||'Pending'));const done=orders.filter(o=>o.status==='Delivered');$('activeCount').textContent=active.length;$('deliveredCount').textContent=done.length;$('deliveredAmount').textContent=money(done.reduce((s,o)=>s+Number(o.total||0),0));$('cashAmount').textContent=money(orders.reduce((s,o)=>s+Number(o.cashCollected||0),0));$('orders').innerHTML=orders.length?orders.map(o=>{const collected=Number(o.cashCollected||0),due=Math.max(0,Number(o.total||0)-collected);return `<article class="order"><div class="row"><b>${esc(o.invoiceNo||o.id)}</b><span class="status">${esc(o.status||'Pending')}</span></div><p style="margin:7px 0"><b>${esc(o.customer||'')}</b><br>${esc(o.phone||'')}<br>${esc(o.address||'')}</p><div>${(o.items||[]).map(it=>`<div class="item">${esc(it.name)} × ${Number(it.qty||1)} · ${money(Number(it.price||0)*Number(it.qty||1))}</div>`).join('')}</div><div class="row" style="margin-top:8px"><b>Order Total: ${money(o.total)}</b><span>Cash Due: ${money(due)}</span></div><div class="row"><span>Already Collected: ${money(collected)}</span><span>Delivery Date: ${esc(String(o.deliveredAt||o.createdAt||'').slice(0,10))}</span></div>${o.status!=='Delivered'&&o.status!=='Cancelled'?`<div class="actions"><input id="cash_${o.id}" type="number" min="0.01" max="${due}" step="0.01" placeholder="Cash collected" ${due<=0?'disabled':''}><button class="btn green" type="button" onclick="collectCash('${o.id}')" ${due<=0?'disabled':''}>Cash Collect</button><button class="btn" type="button" onclick="markDelivered('${o.id}')">Mark Delivered</button></div>`:''}<div class="actions">${o.status!=='Cancelled'?`<button class="btn alt" type="button" onclick="returnRequest('${o.id}')">Return Request</button>`:''}</div></article>`}).join(''):'<div class="panel">আপনার নামে কোনো Order Assign করা হয়নি।</div>'}
+window.collectCash=async orderId=>{if(!profile)return;const amount=Number($('cash_'+orderId)?.value||0);if(!(amount>0))return alert('সঠিক Cash Amount দিন।');try{let committed=0;await runTransaction(db,async tx=>{const ref=doc(db,'orders',orderId),snap=await tx.get(ref);if(!snap.exists())throw new Error('Order পাওয়া যায়নি');const o=snap.data();if(o.deliveryManId!==profile.uid)throw new Error('এই Order আপনার নামে Assign করা নয়।');const old=Number(o.cashCollected||0),due=Math.max(0,Number(o.total||0)-old);if(amount>due+0.001)throw new Error('Cash Due-এর বেশি টাকা নেওয়া যাবে না।');committed=Number((old+amount).toFixed(2));tx.update(ref,{cashCollected:committed,cashCollectedAt:new Date().toISOString(),cashCollectedBy:profile.name||'',cashCollectionUpdatedAt:new Date().toISOString()})});const now=new Date().toISOString();await addDoc(collection(db,'cashCollections'),{orderId,invoiceNo:orders.find(o=>o.id===orderId)?.invoiceNo||orderId,deliveryManId:profile.uid,deliveryId:profile.deliveryId||profile.code||'',deliveryManName:profile.name||'',amount:Number(amount.toFixed(2)),collectionDate:now.slice(0,10),createdAt:now,source:'delivery-app'});alert('Cash Collection সংরক্ষণ হয়েছে: '+money(amount))}catch(e){alert('Cash Collection হয়নি: '+e.message)}};
+window.markDelivered=async orderId=>{if(!profile)return;try{await updateDoc(doc(db,'orders',orderId),{status:'Delivered',deliveredAt:new Date().toISOString(),updatedAt:new Date().toISOString()});alert('Order Delivered হিসেবে Update হয়েছে।')}catch(e){alert('Status update হয়নি: '+e.message)}};
+window.returnRequest=async orderId=>{if(!profile)return;const o=orders.find(x=>x.id===orderId);if(!o)return;const index=Number(prompt('কোন item-এর serial number? '+(o.items||[]).map((it,i)=>`${i+1}. ${it.name} (Qty ${it.qty})`).join(' | '),'1'))-1;const item=o.items?.[index];if(!item)return;const qty=Number(prompt('কতটি Return Request করবেন?','1'));if(!Number.isInteger(qty)||qty<1||qty>Number(item.qty||1))return;try{await addDoc(collection(db,'returns'),{orderId,invoiceNo:o.invoiceNo||orderId,productId:item.id||'',medicineName:item.name,qty,deliveryManId:profile.uid,deliveryId:profile.deliveryId||profile.code||'',deliveryManName:profile.name||'',status:'Pending Approval',createdAt:new Date().toISOString()});alert('Return Request Admin-এর কাছে পাঠানো হয়েছে।')}catch(e){alert('Return Request পাঠানো যায়নি: '+e.message)}};
+</script>
+<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn(e)));</script>
+</body></html>
