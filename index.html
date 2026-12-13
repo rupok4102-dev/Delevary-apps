@@ -1,135 +1,52 @@
 <!doctype html>
-<html lang="bn" data-app="delivery">
+<html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123a70">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MDH Delivery">
-<link rel="manifest" href="manifest-delivery.webmanifest">
+<meta name="theme-color" content="#123a70">
 <title>Meghna Drug House — Delivery App</title>
 <style>
-:root{--blue:#1d4ed8;--navy:#123a70;--pale:#eff6ff;--line:#dbe5f1;--ink:#172033;--muted:#64748b;--green:#059669;--red:#dc2626}
-*{box-sizing:border-box}body{margin:0;background:#f4f8fd;color:var(--ink);font-family:system-ui,'Noto Sans Bengali',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hide{display:none!important}
-.top{position:sticky;top:0;z-index:10;background:var(--navy);color:white;padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 4px 16px #102b4b22}.top h2{font-size:1rem;margin:0}.top small{color:#dbeafe}.top-actions{display:flex;gap:8px;align-items:center}
-.wrap{max-width:1250px;margin:auto;padding:15px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:14px;align-items:start}.login{min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#102b4b,#2563eb)}.card,.panel,.order{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #1234560a}.login .card{width:min(420px,100%);padding:24px}.brand{text-align:center}.logo{width:68px;height:68px;border-radius:20px;background:var(--blue);color:white;display:grid;place-items:center;font-size:32px;margin:0 auto 10px}.brand h1{font-size:1.2rem;margin:0;color:var(--navy)}.brand p{color:var(--muted);margin:5px 0 18px}
-label{font-size:.82rem;font-weight:700;display:block;margin:9px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink);min-width:0}.btn{border:0;border-radius:9px;padding:10px 13px;font-weight:750;background:var(--blue);color:white}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.alt{background:#e8eef8;color:#17365b}.btn.block{width:100%;margin-top:14px}.btn:disabled{opacity:.5;cursor:not-allowed}
-.err{color:var(--red);font-size:.84rem;min-height:20px}.muted{color:var(--muted);font-size:.84rem}.content{min-width:0}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.nav{display:flex;flex-direction:column;gap:7px;padding:9px 0 12px;position:sticky;top:78px}.nav button{text-align:left;width:100%;white-space:nowrap;border:1px solid var(--line);background:white;color:#17365b;border-radius:10px;padding:9px 12px;font-weight:700}.nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metric{background:#eff6ff;border:1px solid #dbeafe;border-radius:11px;padding:12px;color:#1e3a8a;font-size:.8rem}.metric b{display:block;font-size:1.15rem;margin-top:4px}.order-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}.pill{display:inline-block;border-radius:20px;background:#dbeafe;color:#1e40af;padding:4px 9px;font-size:.76rem;font-weight:800}.item{padding:10px 0;border-top:1px solid #edf1f7}.item:first-child{border-top:0}.item-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}.item-actions input{max-width:115px}.note{background:#eff6ff;color:#1e3a8a;padding:10px;border-radius:9px;margin:9px 0;font-size:.84rem}.empty{padding:22px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd5e1;border-radius:12px}.history-row{padding:11px 0;border-bottom:1px solid #edf1f7}.history-row:last-child{border-bottom:0}.status-pending{color:#92400e;background:#fef3c7}.status-approved{color:#047857;background:#d1fae5}.status-rejected{color:#b91c1c;background:#fee2e2}
-@media(max-width:760px){.wrap{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 0}.nav button{text-align:center}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:12px}.wrap{padding:10px}.top h2{font-size:.92rem}}
+:root{--blue:#1d4ed8;--navy:#102b4b;--pale:#eff6ff;--line:#dbe5f1;--ink:#172033;--muted:#64748b;--green:#059669;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f4f8fd;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.hide{display:none!important}.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#102b4b,#1d4ed8)}.card{background:white;border-radius:18px;padding:22px;box-shadow:0 18px 55px #061b3a30}.login .card{width:min(420px,100%)}.brand{text-align:center;margin-bottom:18px}.logo{width:76px;height:76px;border-radius:22px;background:#1d4ed8;color:white;display:grid;place-items:center;font-size:36px;margin:0 auto 12px}.brand h1{font-size:1.25rem;margin:0;color:#123a70}.brand p{margin:4px 0;color:var(--muted)}label{display:block;font-size:.82rem;font-weight:700;margin:10px 0 5px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px}.btn{border:0;background:var(--blue);color:white;border-radius:9px;padding:10px 14px;font-weight:750}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.alt{background:#e8eef6;color:#17365b}.btn.block{width:100%;margin-top:14px}.top{background:#102b4b;color:white;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.top h2{font-size:1rem;margin:0}.wrap{max-width:1000px;margin:auto;padding:16px}.muted{color:var(--muted);font-size:.82rem}.order{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 5px 15px #12345608}.order-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{padding:4px 9px;background:#dbeafe;color:#1e40af;border-radius:20px;font-size:.76rem;font-weight:800}.item{border-top:1px solid #edf1f7;padding:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.field-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.field-row input{max-width:140px}.note{padding:10px;background:#eff6ff;border-radius:9px;color:#1e3a8a;margin-top:10px}.err{color:#dc2626;min-height:20px;font-size:.82rem}
 </style>
 </head>
 <body>
-<section id="loginScreen" class="login">
- <div class="card">
-  <div class="brand"><div class="logo">🚚</div><h1>MEGHNA DRUG HOUSE</h1><p>Delivery Partner Login</p></div>
-  <label for="email">Delivery Man ID</label><input id="email" type="text" autocomplete="username" autocapitalize="characters" placeholder="যেমন: MDH-D-123456">
-  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-  <button id="loginBtn" class="btn block" type="button" onclick="login()">Login</button><div id="loginMsg" class="err"></div>
- </div>
-</section>
-<div id="appScreen" class="hide">
- <header class="top"><div><h2>💊 Meghna Drug House — Delivery</h2><small id="identity">Delivery Partner</small></div><div class="top-actions"><button class="btn alt" type="button" onclick="installApp()">📲 Install</button><button class="btn red" type="button" onclick="logout()">Logout</button></div></header>
- <main class="wrap">
-  <nav class="nav" aria-label="Delivery menu">
-   <button id="navHome" class="active" onclick="showPage('home')">🏠 Home</button>
-   <button id="navAccount" onclick="showPage('account')">👤 My Account</button>
-   <button id="navHistory" onclick="showPage('history')">📦 Delivered History</button>
-   <button id="navCash" onclick="showPage('cash')">৳ Cash History</button>
-  </nav>
-  <div class="content">
-  <section id="pageHome">
-   <div class="panel"><div class="row"><div><b>আমার Delivery Summary</b><div class="muted">শুধু আপনার নামে Assign করা Order দেখানো হবে। Admin Return approve করলে Medicine ও Net Payable এখানে স্বয়ংক্রিয়ভাবে কমবে।</div></div><button class="btn alt" onclick="refreshAll()">Refresh</button></div>
-    <div class="metrics" style="margin-top:12px"><div class="metric">Assigned / Active<b id="activeCount">0</b></div><div class="metric">Delivered Order<b id="deliveredCount">0</b></div><div class="metric">Delivered Amount<b id="deliveredAmount">৳0.00</b></div><div class="metric">Cash Collected<b id="cashAmount">৳0.00</b></div></div>
-   </div>
-   <h3>Assigned Orders</h3><div id="orders"><div class="empty">Order লোড হচ্ছে...</div></div>
-  </section>
-  <section id="pageHistory" class="hide"><div class="panel"><div class="row"><h3 style="margin:0">Delivered History</h3><b id="historyTotal">৳0.00</b></div><div id="deliveredHistory"></div></div></section>
-  <section id="pageAccount" class="hide"><div class="panel"><h3 style="margin-top:0">Delivery Account</h3><div id="accountInfo"></div></div></section>
-  <section id="pageCash" class="hide"><div class="panel"><div class="row"><h3 style="margin:0">Cash Collection History</h3><b id="cashTotal">৳0.00</b></div><div class="row"><div style="flex:1"><label>From Date</label><input id="cashFrom" type="date" onchange="renderCashHistory()"></div><div style="flex:1"><label>To Date</label><input id="cashTo" type="date" onchange="renderCashHistory()"></div></div><div id="cashHistory"></div></div></section>
-  </div>
- </main>
-</div>
+<section id="loginScreen" class="login"><div class="card"><div class="brand"><div class="logo">💊✚</div><h1>MEGHNA DRUG HOUSE</h1><p>Delivery Partner Login</p></div><label for="staffId">Delivery ID</label><input id="staffId" autocomplete="username" placeholder="MDH-D-123456"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginButton" class="btn block" onclick="login()">Login</button><div id="loginError" class="err"></div></div></section>
+<div id="app" class="hide"><header class="top"><div><h2>💊 Meghna Drug House — Delivery</h2><small id="staffIdentity"></small></div><div class="field-row" style="margin:0"><button class="btn alt" type="button" onclick="installMDHApp()">📲 Install App</button><button class="btn red" onclick="logout()">Logout</button></div></header><main class="wrap"><div class="note">Assigned Order এখানে দেখা যাবে। Delivered করার সময় গ্রাহকের কাছ থেকে পাওয়া টাকা লিখুন। গ্রাহকের কাছ থেকে ফেরত আসা Medicine Admin Cash Collection-এর সময় আপনার Delivery ID দিয়ে গ্রহণ ও Approve করবেন।</div><div class="field-row"><input id="search" placeholder="Order / Customer / Phone search" oninput="renderOrders()"><select id="viewFilter" onchange="renderOrders()"><option value="Active">Active Deliveries</option><option value="Delivered">Delivered History</option><option value="All">All Assigned Orders</option></select></div><div class="field-row"><label for="fromDate">From</label><input id="fromDate" type="date" onchange="renderOrders()"><label for="toDate">To</label><input id="toDate" type="date" onchange="renderOrders()"><button class="btn alt" onclick="$('fromDate').value='';$('toDate').value='';renderOrders()">Clear Date</button></div><div id="orders"><div class="order">Order load হচ্ছে...</div></div></main></div>
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getFirestore,doc,getDoc,collection,query,where,onSnapshot,updateDoc,addDoc,runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,browserLocalPersistence,setPersistence} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-const firebaseConfig={apiKey:"AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-nawM",authDomain:"meghna-drug-house.firebaseapp.com",projectId:"meghna-drug-house",storageBucket:"meghna-drug-house.firebasestorage.app",messagingSenderId:"148434652167",appId:"1:148434652167:web:b279247c7aec5083a82ea2",measurementId:"G-YCLWYENWVY"};
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
-setPersistence(auth,browserLocalPersistence).catch(()=>{});
-const $=id=>document.getElementById(id),money=n=>'৳'+Number(n||0).toFixed(2);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate=v=>{if(!v)return '—';const d=typeof v==='string'?new Date(v):v?.toDate?v.toDate():new Date(v?.seconds?v.seconds*1000:v);return Number.isNaN(d.getTime())?'—':d.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});};
-const dateKey=v=>{if(!v)return '';const d=typeof v==='string'?new Date(v):v?.toDate?v.toDate():new Date(v?.seconds?v.seconds*1000:v);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10);};
-const unitLabel=i=>i?.unitType||i?.unit||(/syrup|suspension|solution|drops?/i.test(i?.name||'')?'Bottle':/cream|ointment|gel|lotion/i.test(i?.name||'')?'Tube':'Strip');
-let profile=null,orders=[],cashRows=[],unsubs=[],installPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
-window.installApp=async()=>{if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice;}catch(_){}installPrompt=null;}else alert('Chrome menu (⋮) থেকে Install app / Add to Home screen নির্বাচন করুন। HTTPS hosting ও manifest/service worker প্রয়োজন।');};
-window.login=async()=>{const loginId=$('email').value.trim(),password=$('password').value;if(!loginId||!password){$('loginMsg').textContent='Delivery Man ID ও Password দিন।';return;}const email=loginId.includes('@')?loginId:loginId.toLowerCase()+'@delivery.meghnadrughouse.local';try{$('loginBtn').disabled=true;$('loginMsg').textContent='Login হচ্ছে...';await signInWithEmailAndPassword(auth,email,password);$('loginMsg').textContent='';}catch(e){$('loginMsg').textContent='Login হয়নি: '+(e.code==='auth/invalid-credential'?'Delivery ID বা Password ভুল।':e.message);}finally{$('loginBtn').disabled=false;}};
-function clearListeners(){unsubs.forEach(fn=>{try{fn();}catch(_){}});unsubs=[];}
-window.logout=async()=>{clearListeners();profile=null;orders=[];cashRows=[];await signOut(auth);};
-window.showPage=page=>{['home','account','history','cash'].forEach(p=>{const sec=$('page'+p[0].toUpperCase()+p.slice(1)),btn=$('nav'+p[0].toUpperCase()+p.slice(1));if(sec)sec.classList.toggle('hide',p!==page);if(btn)btn.classList.toggle('active',p===page);});if(page==='cash')renderCashHistory();if(page==='history')renderDeliveredHistory();if(page==='account')renderAccount();};
-window.refreshAll=()=>{if(profile)listenAll(profile.uid);};
-onAuthStateChanged(auth,async user=>{
- clearListeners();
- if(!user){profile=null;orders=[];cashRows=[];$('loginScreen').classList.remove('hide');$('appScreen').classList.add('hide');return;}
- try{
-  // Admin creates deliveryStaff with an auto-generated document ID and stores Auth UID in its uid field.
-  const staffQuery= query(collection(db,'deliveryStaff'),where('uid','==',user.uid));
-  const staffSnap=await getDocs(staffQuery);
-  if(staffSnap.empty){throw new Error('এই Login UID-এর Delivery Profile পাওয়া যায়নি। Admin-এর Delivery Man List-এ UID সংরক্ষিত আছে কি না দেখুন।');}
-  const staffDoc=staffSnap.docs[0];
-  if(String(staffDoc.data().status||'Active').toLowerCase()!=='active'){
-   throw new Error('আপনার Delivery ID Inactive। Admin-এর সঙ্গে যোগাযোগ করুন।');
-  }
-  profile={uid:user.uid,id:staffDoc.id,...staffDoc.data()};
-  $('identity').textContent=(profile.staffId||'')+' — '+(profile.name||'Delivery Man');
-  $('loginScreen').classList.add('hide');$('appScreen').classList.remove('hide');showPage('home');listenAll(profile.id);
- }catch(e){$('loginMsg').textContent='Delivery Profile লোড হয়নি: '+(e.message||e.code||'Unknown error');console.error('Delivery profile load failed',e);await signOut(auth).catch(()=>{});}
-});
-function listenAll(uid){
- clearListeners();
- const qOrders=query(collection(db,'orders'),where('deliveryStaffId','==',uid));
- unsubs.push(onSnapshot(qOrders,s=>{orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>new Date(b.deliveryAssignedAt||b.createdAt||0)-new Date(a.deliveryAssignedAt||a.createdAt||0));renderOrders();renderSummary();renderDeliveredHistory();renderAccount();},e=>{$('orders').innerHTML=`<div class="empty">Order load হয়নি: ${esc(e.message)}<br>Firebase Rules-এ deliveryStaffId অনুযায়ী Order read permission পরীক্ষা করুন।</div>`;}));
-
-}
-function payable(o){return Number(o.netTotal??Math.max(0,Number(o.total||0)-Number(o.returnAmount||0)));}
-function renderSummary(){
- const done=orders.filter(o=>o.status==='Delivered');
- $('activeCount').textContent=orders.filter(o=>['Ready for Delivery','Delivering'].includes(o.status)).length;
- $('deliveredCount').textContent=done.length;
- $('deliveredAmount').textContent=money(done.reduce((s,o)=>s+payable(o),0));
- $('cashAmount').textContent=money(done.reduce((s,o)=>s+Number(o.cashCollectedAmount||0),0));
-}
-function returnedQty(o,it){return (o.approvedReturnItems||[]).filter(r=>(r.productId&&r.productId===(it.id||it.productId))||(!r.productId&&String(r.medicineName||'').toLowerCase()===String(it.name||'').toLowerCase())).reduce((n,r)=>n+Number(r.qty||0),0);}
-function remainingQty(o,it){return Math.max(0,Number(it.qty||1)-returnedQty(o,it));}
-function renderOrders(){
- renderSummary();
- const assigned=orders.filter(o=>['Ready for Delivery','Delivering'].includes(o.status));
- $('orders').innerHTML=assigned.length?assigned.map(o=>{
-  const items=(o.items||[]).map(it=>{const qty=remainingQty(o,it);if(!qty)return '';return `<div class="item"><div class="row"><b>${esc(it.name||'Medicine')}</b><span>${qty} ${esc(unitLabel(it))}</span></div><div class="muted">Unit: ${money(it.price??it.unitPrice??0)} · Total: ${money(Number(it.price??it.unitPrice??0)*qty)}</div></div>`;}).join('')||'<div class="muted">Admin Return approve করেছেন—এই Order-এর সব Medicine ফেরত দেখানো হয়েছে।</div>';
-  const due=Math.max(0,payable(o)-Number(o.cashCollectedAmount||0));
-  const deliveryAction=o.status==='Ready for Delivery'?`<button class="btn" type="button" onclick="startDelivery('${o.id}')">Start Delivery</button>`:`<label>গ্রাহকের কাছ থেকে পাওয়া টাকা (৳)</label><input id="cash_${o.id}" type="number" min="0" max="${due}" step="0.01" value="${due.toFixed(2)}"><button class="btn green" style="margin-top:8px" type="button" onclick="markDelivered('${o.id}')">Mark Delivered</button>`;
-  return `<article class="order"><div class="order-head"><div><b>${esc(o.invoiceNo||o.id)}</b><div class="muted">Order ID: ${esc(o.id)}</div><div class="muted">Assigned: ${fmtDate(o.deliveryAssignedAt||o.createdAt)}</div></div><span class="pill">${esc(o.status)}</span></div><details style="margin-top:10px"><summary><b>Order Details খুলুন</b></summary><p><b>${esc(o.customer||'Customer')}</b><br>${esc(o.phone||'')}<br>${esc(o.address||'')}</p><div class="muted">Order Time: ${fmtDate(o.createdAt)}</div><div style="margin-top:10px">${items}</div><div class="row" style="margin-top:10px"><b>Net Payable: ${money(payable(o))}</b><span>Cash Due: ${money(due)}</span></div><div class="note">${deliveryAction}</div></details></article>`;
- }).join(''):'<div class="empty">আপনার নামে কোনো Active Order Assign করা হয়নি। Admin Ready for Delivery থেকে আপনার নামে Assign করলে এখানে দেখা যাবে।</div>';
-}
-window.startDelivery=async id=>{try{const o=orders.find(x=>x.id===id);if(!o||o.status!=='Ready for Delivery'||o.deliveryStaffId!==profile.id)throw new Error('এই Order আপনার নামে Ready অবস্থায় নেই।');const now=new Date().toISOString();await updateDoc(doc(db,'orders',id),{status:'Delivering',deliveryStatus:'Picked Up',pickedUpAt:now,updatedAt:now});alert('Delivery শুরু হয়েছে। Order Details থেকে Delivered সম্পন্ন করুন।');}catch(e){alert('Start Delivery হয়নি: '+e.message);}};
-window.markDelivered=async orderId=>{
- if(!profile)return;const order=orders.find(o=>o.id===orderId);if(!order||order.status!=='Delivering'||order.deliveryStaffId!==profile.uid)return alert('শুধু আপনার নামে Assign করা Delivering Order Delivered করা যাবে।');
- const amount=Number($('cash_'+orderId)?.value||0),due=Math.max(0,payable(order)-Number(order.cashCollectedAmount||0));if(!Number.isFinite(amount)||amount<0||amount>due+0.001)return alert('সঠিক Cash Amount দিন; Cash Due-এর বেশি হবে না।');
- const now=new Date().toISOString();
- try{await runTransaction(db,async tx=>{const ref=doc(db,'orders',orderId),snap=await tx.get(ref);if(!snap.exists())throw new Error('Order পাওয়া যায়নি।');const cur=snap.data();if(cur.deliveryStaffId!==profile.id||cur.status!=='Delivering')throw new Error('Order assignment/status পরিবর্তিত হয়েছে।');const old=Number(cur.cashCollectedAmount||0),net=Number(cur.netTotal??Math.max(0,Number(cur.total||0)-Number(cur.returnAmount||0))),dueNow=Math.max(0,net-old);if(amount>dueNow+0.001)throw new Error('Cash Due-এর বেশি দেওয়া যাবে না।');const collected=Number((old+amount).toFixed(2));tx.update(ref,{status:'Delivered',deliveryStatus:'Delivered',deliveredAt:now,updatedAt:now,cashCollectedAmount:collected,cashCollectionStatus:collected>=net?'Paid':collected>0?'Partial':'Due',cashCollector:profile.name||'',cashCollectorId:profile.staffId||'',cashCollectedAt:now,deliveryStaffID:profile.staffId||'',deliveryStaffName:profile.name||'',deliveryStaffPhone:profile.phone||''});});alert('Order Delivered হয়েছে। My Account ও Delivered History-তে তারিখ-সময় দেখা যাবে।');}
- catch(e){alert('Delivery update হয়নি: '+e.message);}
-};
-function renderDeliveredHistory(){const done=orders.filter(o=>o.status==='Delivered').sort((a,b)=>new Date(b.deliveredAt||0)-new Date(a.deliveredAt||0));$('historyTotal').textContent=money(done.reduce((s,o)=>s+payable(o),0));$('deliveredHistory').innerHTML=done.length?done.map(o=>`<div class="history-row"><div class="row"><b>${esc(o.invoiceNo||o.id)}</b><b>${money(payable(o))}</b></div><div class="muted">Order ID: ${esc(o.id)}<br>Delivered: ${fmtDate(o.deliveredAt)} · Cash: ${money(o.cashCollectedAmount||0)}</div><details><summary>Order Details</summary>${(o.items||[]).map(it=>{const qty=remainingQty(o,it);return qty?`<div class="item"><b>${esc(it.name||'Medicine')}</b> × ${qty}<div class="muted">${money(it.price??it.unitPrice??0)} each</div></div>`:'';}).join('')||'<div class="muted">Admin Return approve করেছেন—এই Order-এর সব Medicine ফেরত দেখানো হয়েছে।</div>'}</details></div>`).join(''):'<div class="empty">এখনও কোনো Delivered Order নেই।</div>'; }
-function renderAccount(){if(!profile)return;const done=orders.filter(o=>o.status==='Delivered').sort((a,b)=>new Date(b.deliveredAt||0)-new Date(a.deliveredAt||0));$('accountInfo').innerHTML=`<p><b>নাম:</b> ${esc(profile.name||'—')}</p><p><b>Delivery ID:</b> ${esc(profile.staffId||'—')}</p><p><b>Phone:</b> ${esc(profile.phone||'—')}</p><p><b>Account Status:</b> ${esc(profile.status||'Active')}</p><div class="note"><b>Total Delivered Amount: ${money(done.reduce((s,o)=>s+payable(o),0))}</b><br>Delivered Order: ${done.length}</div><h3>আমার Delivered Orders</h3>${done.length?done.map(o=>`<div class="history-row"><b>${esc(o.invoiceNo||o.id)}</b> · ${money(payable(o))}<div class="muted">${fmtDate(o.deliveredAt)} · Order ID: ${esc(o.id)}</div></div>`).join(''):'<div class="empty">কোনো Delivered Order নেই।</div>'}`;}
-window.renderCashHistory=()=>{const from=$('cashFrom')?.value||'',to=$('cashTo')?.value||'';const rows=orders.filter(o=>o.status==='Delivered'&&Number(o.cashCollectedAmount||0)>0).filter(o=>{const d=dateKey(o.deliveredAt);return(!from||d>=from)&&(!to||d<=to);});$('cashTotal').textContent=money(rows.reduce((s,o)=>s+Number(o.cashCollectedAmount||0),0));$('cashHistory').innerHTML=rows.length?rows.map(o=>`<div class="history-row"><div class="row"><b>${esc(o.invoiceNo||o.id)}</b><b>${money(o.cashCollectedAmount)}</b></div><div class="muted">Order ID: ${esc(o.id)} · ${fmtDate(o.deliveredAt)}</div></div>`).join(''):'<div class="empty">এই সময়ের মধ্যে Cash Collection নেই।</div>';};
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, getDocs, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const firebaseConfig={apiKey:'AIzaSyA93x9A5F7Eiv6HIH0T7ygDnk2qag-naw',authDomain:'meghna-drug-house.firebaseapp.com',projectId:'meghna-drug-house',storageBucket:'meghna-drug-house.firebasestorage.app',messagingSenderId:'148434652167',appId:'1:148434652167:web:b279247c7aec5083a82ea2'};
+const appFirebase=initializeApp(firebaseConfig,'mdh-delivery-app'),db=getFirestore(appFirebase),auth=getAuth(appFirebase);
+const $=id=>document.getElementById(id),money=n=>'৳'+Number(n||0).toFixed(2),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function itemUnitLabel(i){if(i?.unitType)return i.unitType;const n=String(i?.name||'').toLowerCase();if(/syrup|suspension|solution|drops?/.test(n))return 'Bottle';if(/cream|ointment|gel|lotion/.test(n))return 'Tube';return 'Strip';}
+function dateKey(v){if(v?.toDate)return v.toDate().toISOString().slice(0,10);if(typeof v?.seconds==='number')return new Date(v.seconds*1000).toISOString().slice(0,10);const s=String(v||'');if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);const d=new Date(v||0);return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10);}
+function inRange(v,from,to){const d=dateKey(v);return (!from||d>=from)&&(!to||d<=to);}
+let staff=null,orders=[],unsubOrders=null,unsubStaff=null,sheetsUrl='';
+getDoc(doc(db,'settings','integrations')).then(s=>{sheetsUrl=s.exists()?String(s.data().sheetsWebAppUrl||''):'';}).catch(()=>{});
+async function syncSheets(event){if(!sheetsUrl)return;try{await fetch(sheetsUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...event,source:'Meghna Drug House Delivery',sentAt:new Date().toISOString()})});}catch(e){console.warn('Sheets sync request failed',e);}}
+function emailFor(id){return String(id||'').trim().toLowerCase()+'@delivery.meghnadrughouse.local';}
+window.login=async()=>{const id=$('staffId').value.trim(),password=$('password').value;if(!id||!password){$('loginError').textContent='Delivery ID ও Password দিন।';return;}try{$('loginButton').disabled=true;$('loginButton').textContent='লোড হচ্ছে...';$('loginError').textContent='';await signInWithEmailAndPassword(auth,emailFor(id),password);}catch(e){$('loginError').textContent='Login হয়নি: '+(e.code==='auth/invalid-credential'?'Delivery ID বা Password ভুল।':e.message);}finally{$('loginButton').disabled=false;$('loginButton').textContent='Login';}};
+window.logout=async()=>{if(unsubOrders){unsubOrders();unsubOrders=null;}if(unsubStaff){unsubStaff();unsubStaff=null;}await signOut(auth);};
+onAuthStateChanged(auth,async user=>{if(!user){staff=null;$('loginScreen').classList.remove('hide');$('app').classList.add('hide');if(unsubOrders){unsubOrders();unsubOrders=null;}if(unsubStaff){unsubStaff();unsubStaff=null;}return;}try{const qs=await getDocs(query(collection(db,'deliveryStaff'),where('uid','==',user.uid)));if(qs.empty)throw new Error('Delivery account পাওয়া যায়নি।');const d=qs.docs[0];staff={id:d.id,...d.data()};if(String(staff.status||'Active').toLowerCase()!=='active')throw new Error('আপনার Delivery ID Inactive। Admin-এর সঙ্গে যোগাযোগ করুন।');$('staffIdentity').textContent=`${staff.name} · ${staff.staffId} · ${staff.phone||''}`;$('loginScreen').classList.add('hide');$('app').classList.remove('hide');listenOrders();unsubStaff=onSnapshot(doc(db,'deliveryStaff',staff.id),snap=>{if(!snap.exists()||String(snap.data().status||'Active').toLowerCase()!=='active'){alert('এই Delivery ID Inactive করা হয়েছে।');logout();}});}catch(e){console.error('Delivery profile load failed:',e);$('loginError').textContent='Profile লোড হয়নি: '+(e.message||e.code||'Unknown error');await signOut(auth).catch(()=>{});}});
+function listenOrders(){if(unsubOrders)unsubOrders();unsubOrders=onSnapshot(query(collection(db,'orders'),where('deliveryStaffId','==',staff.id)),snap=>{orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.deliveryAssignedAt||b.createdAt||'').localeCompare(String(a.deliveryAssignedAt||a.createdAt||'')));renderOrders();},e=>{$('orders').innerHTML=`<div class="order">Order load হয়নি: ${esc(e.message)}</div>`;});}
+window.renderOrders=()=>{const q=$('search').value.trim().toLowerCase(),f=$('viewFilter').value,from=$('fromDate')?.value||'',to=$('toDate')?.value||'';const rows=orders.filter(o=>[o.invoiceNo,o.id,o.customer,o.phone,o.address].join(' ').toLowerCase().includes(q)).filter(o=>f==='All'||(f==='Delivered'?o.status==='Delivered':['Ready for Delivery','Delivering'].includes(o.status))).filter(o=>inRange(o.deliveredAt||o.deliveryAssignedAt||o.createdAt,from,to));$('orders').innerHTML=rows.length?rows.map(o=>`<article class="order"><div class="order-head"><div><b>${esc(o.invoiceNo||o.id)}</b><div class="muted">${esc(o.customer||'Customer')} · ${esc(o.phone||'')}<br>${esc(o.address||'')}<br>Order: ${esc(new Date(o.createdAt||Date.now()).toLocaleString('en-GB'))} · Delivery ID: ${esc(staff?.staffId||'')}</div></div><span class="pill">${esc(o.status||'')}</span></div><div class="muted" style="margin:8px 0">${(o.items||[]).map(i=>{const returned=(o.approvedReturnItems||[]).filter(r=>(r.productId&&(r.productId===(i.id||i.productId)))||(!r.productId&&String(r.medicineName||'').toLowerCase()===String(i.name||'').toLowerCase())).reduce((n,r)=>n+Number(r.qty||0),0);const left=Math.max(0,Number(i.qty||1)-returned);return left?`${esc(i.name)} × ${left} ${esc(itemUnitLabel(i))}`:''}).filter(Boolean).join(' · ')||'Admin সব Medicine Return হিসেবে Approve করেছেন।'}</div>${o.status==='Ready for Delivery'?`<button class="btn" onclick="startDelivery('${o.id}')">Start Delivery</button>`:''}${o.status==='Delivering'?`<div class="field-row"><label style="margin:0">Customer থেকে Cash পেয়েছেন (৳)</label><input id="cash_${o.id}" type="number" min="0" step="0.01" value="${Number(o.total||0).toFixed(2)}"><button class="btn green" onclick="deliver('${o.id}')">Mark Delivered</button></div>`:''}${o.status==='Delivered'?`<div class="note">Delivered: ${esc(o.deliveredAt?new Date(o.deliveredAt).toLocaleString('en-GB'):'')} · Cash: ${money(o.cashCollectedAmount||0)}</div>`:''}</article>`).join(''):'<div class="order">এই filter-এ কোনো Order নেই।</div>';};
+window.startDelivery=async id=>{const o=orders.find(x=>x.id===id);if(!o||o.status!=='Ready for Delivery')return alert('Ready Order পাওয়া যায়নি।');await updateDoc(doc(db,'orders',id),{status:'Delivering',deliveryStatus:'Picked Up',pickedUpAt:new Date().toISOString(),updatedAt:new Date().toISOString(),deliveryStaffID:staff.staffId,deliveryStaffName:staff.name,deliveryStaffPhone:staff.phone||''});};
+window.deliver=async id=>{const o=orders.find(x=>x.id===id);if(!o||o.status!=='Delivering')return alert('Order এখন Delivering অবস্থায় নেই।');const cash=Number($('cash_'+id)?.value||0),total=Number(o.total||0);if(!Number.isFinite(cash)||cash<0||cash>total+0.001)return alert('Cash 0 থেকে Order Payable Amount-এর মধ্যে দিন।');const now=new Date().toISOString();try{await updateDoc(doc(db,'orders',id),{status:'Delivered',deliveryStatus:'Delivered',deliveredAt:now,updatedAt:now,cashCollectedAmount:cash,cashCollectionStatus:cash>=total?'Paid':cash>0?'Partial':'Due',cashCollector:staff.name,cashCollectorId:staff.staffId,cashCollectedAt:now,deliveryStaffID:staff.staffId,deliveryStaffName:staff.name,deliveryStaffPhone:staff.phone||''});await syncSheets({type:'SELL',date:now,reference:o.invoiceNo||id,customer:o.customer||'',amount:total,cashCollectedAmount:cash,deliveryStaffId:staff.staffId,deliveryStaffName:staff.name});alert('Delivery সম্পন্ন হয়েছে। Cash Admin-এর Cash Collection-এ যোগ হয়েছে।');}catch(e){alert('Update হয়নি: '+e.message);}};
 
 </script>
+
 <script>
-let installPromptFallback=null;
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e)));
+let mdhInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();mdhInstallPrompt=event;});
+window.installMDHApp=async()=>{
+  if(mdhInstallPrompt){mdhInstallPrompt.prompt();try{await mdhInstallPrompt.userChoice;}catch(_){}mdhInstallPrompt=null;return;}
+  alert('Chrome menu (⋮) খুলে Install app / Add to Home screen নির্বাচন করুন। অ্যাপটি HTTPS hosting-এ চালু থাকতে হবে।');
+};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));}
 </script>
 </body>
 </html>
